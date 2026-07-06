@@ -1,8 +1,9 @@
 function doGet(request) {
-
+  //เก็บphone number & name
   // URL ของ Google Sheet
   var ss = SpreadsheetApp.openByUrl(
-    "https://docs.google.com/spreadsheets/d/1f0APj1Y7AGprr5qSPA5RdXWiDk-BlYBv2CW97pJXFd4/edit?usp=sharing"
+  "    " 
+  // "https://docs.google.com/spreadsheets/d/1f0APj1Y7AGprr5qSPA5RdXWiDk-BlYBv2CW97pJXFd4/edit?usp=sharing"
   );
 
   // รับค่า parameter
