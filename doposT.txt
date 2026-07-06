@@ -33,7 +33,7 @@ function doPost(request) {
     "https://docs.google.com/spreadsheets/d/1f0APj1Y7AGprr5qSPA5RdXWiDk-BlYBv2CW97pJXFd4/edit?usp=sharing"
   );
 
-  // รับข้อมูล JSON จาก BOTNOI
+  // รับข้อมูล JSON จาก BOT  NOI
   var data = JSON.parse(request.postData.contents);
 
   // รับค่าจาก JSON
