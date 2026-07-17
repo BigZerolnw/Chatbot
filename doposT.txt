@@ -1,22 +1,22 @@
 function doGet(request) {
-  //เก็บphone number & name
+  //collect phone number & name
   // URL ของ Google Sheet
   var ss = SpreadsheetApp.openByUrl(
   "    " 
   // "https://docs.google.com/spreadsheets/d/1f0APj1Y7AGprr5qSPA5RdXWiDk-BlYBv2CW97pJXFd4/edit?usp=sharing"
   );
 
-  // รับค่า parameter
+  // input parameter
   var name = request.parameter.name;
   var phoneNumber = request.parameter.phoneNumber;
 
-  // เลือกชีต
+  // select sheet
   var sheet = ss.getActiveSheet();
 
-  // เพิ่มข้อมูลเป็นแถวใหม่
+  // append new row
   sheet.appendRow([name, phoneNumber]);
 
-  // ส่งผลลัพธ์กลับ
+  // return result
   var result = {
     result: "added"
   };
@@ -28,25 +28,25 @@ function doGet(request) {
 
 function doPost(request) {
 
-  // URL ของ Google Sheet
+  //Google Sheet URL
   var ss = SpreadsheetApp.openByUrl(
     "https://docs.google.com/spreadsheets/d/1f0APj1Y7AGprr5qSPA5RdXWiDk-BlYBv2CW97pJXFd4/edit?usp=sharing"
   );
 
-  // รับข้อมูล JSON จาก BOT  NOI
+  //JSON  Chatbot
   var data = JSON.parse(request.postData.contents);
 
-  // รับค่าจาก JSON
+  // input JSON
   var name = data.name;
   var phoneNumber = data.phoneNumber;
 
-  // เลือกชีท
+  // select sheet
   var sheet = ss.getActiveSheet(); // หรือ getSheetByName("Data")
 
-  // เพิ่มข้อมูลเป็นแถวใหม่
+  // append new row data
   sheet.appendRow([name, phoneNumber]);
 
-  // ส่งผลลัพธ์กลับ
+  // return result
   return ContentService
     .createTextOutput(JSON.stringify({
       result: "added"
